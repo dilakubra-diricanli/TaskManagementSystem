@@ -1,0 +1,438 @@
+@model TodoApp.Models.EditUserViewModel
+
+@{
+    ViewData["Title"] = "Kullanıcı Düzenle";
+    var userTodos = ViewBag.UserTodos as List<TodoApp.Models.Todo> ?? new();
+}
+
+<div>
+
+    <div class="app-page-header">
+
+        <div>
+            <h1 class="app-page-title">
+                Kullanıcı Düzenle
+            </h1>
+
+            <p class="app-page-subtitle">
+                @Model.Username
+            </p>
+        </div>
+
+
+        <a asp-action="Index" class="btn btn-app-outline">
+            Admin Paneline Dön
+        </a>
+
+    </div>
+
+
+
+    <div class="row g-4">
+
+
+        <!-- KULLANICI BİLGİLERİ -->
+
+        <div class="col-md-6">
+
+            <div class="app-card">
+
+
+                <div class="app-card-header">
+                    Kullanıcı Bilgileri
+                </div>
+
+
+                <div class="app-card-body app-form">
+
+
+                    <form asp-action="EditUser" method="post">
+
+                        <input type="hidden" asp-for="Id" />
+
+
+
+                        <!-- Kullanıcı adı -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Username"
+                                   class="form-label">
+                            </label>
+
+
+                            <input asp-for="Username"
+                                   class="form-control" />
+
+
+                            <span asp-validation-for="Username"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+
+
+
+
+                        <!-- Rol -->
+
+                        <div class="mb-3">
+
+
+                            <label asp-for="Role"
+                                   class="form-label">
+                            </label>
+
+
+
+                            <select asp-for="Role"
+                                    class="form-select">
+
+
+                                <option value="User">
+                                    User
+                                </option>
+
+
+                                <option value="Admin">
+                                    Admin
+                                </option>
+
+
+
+                                @if(User.IsInRole("SuperAdmin"))
+                                {
+
+                                    <option value="SuperAdmin">
+                                        SuperAdmin
+                                    </option>
+
+                                }
+
+
+                            </select>
+
+
+                            <span asp-validation-for="Role"
+                                  class="text-danger">
+                            </span>
+
+
+                        </div>
+
+
+
+
+
+
+
+                        <!-- Departman -->
+
+                        <div class="mb-3">
+
+
+                            <label asp-for="DepartmentId"
+                                   class="form-label">
+                            </label>
+
+
+
+
+                            @if(User.IsInRole("SuperAdmin"))
+                            {
+
+                                <select asp-for="DepartmentId"
+                                        asp-items="ViewBag.Departments"
+                                        class="form-select">
+
+
+                                    <option value="">
+                                        -- Departman Seçin --
+                                    </option>
+
+
+                                </select>
+
+
+                            }
+                            else
+                            {
+
+                                <input type="hidden"
+                                       asp-for="DepartmentId" />
+
+
+                                <input class="form-control"
+                                       value="Mevcut departman"
+                                       disabled />
+
+                            }
+
+
+
+                            <span asp-validation-for="DepartmentId"
+                                  class="text-danger">
+                            </span>
+
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+
+                            <label asp-for="NewPassword"
+                                   class="form-label">
+                            </label>
+
+
+                            <input asp-for="NewPassword"
+                                   class="form-control"
+                                   type="password" />
+
+
+                            <span asp-validation-for="NewPassword"
+                                  class="text-danger">
+                            </span>
+
+
+                        </div>
+
+
+
+
+
+
+
+                        <div class="d-flex justify-content-between">
+
+
+                            <a asp-action="Index"
+                               class="btn btn-app-outline">
+
+                                İptal
+
+                            </a>
+
+
+
+                            <button type="submit"
+                                    class="btn btn-app-primary">
+
+                                Kaydet
+
+                            </button>
+
+
+
+                        </div>
+
+
+
+                    </form>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+        <div class="col-md-6">
+
+
+            <div class="app-card">
+
+
+                <div class="app-card-header d-flex justify-content-between align-items-center">
+
+
+                    <span>
+                        Kullanıcının Görevleri
+                    </span>
+
+
+
+                    <a asp-action="AssignTask"
+                       asp-route-userId="@Model.Id"
+                       class="btn btn-app-primary btn-sm">
+
+                        + Görev Ata
+
+                    </a>
+
+
+                </div>
+
+
+
+
+
+
+                <div class="card-body p-0">
+
+
+                    @if(userTodos.Any())
+                    {
+
+                        <div class="table-responsive">
+
+
+                            <table class="table app-table mb-0">
+
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Görev
+                                        </th>
+
+
+                                        <th>
+                                            Durum
+                                        </th>
+
+
+                                        <th>
+                                            Tarih
+                                        </th>
+
+
+                                    </tr>
+
+
+                                </thead>
+
+
+
+
+                                <tbody>
+
+
+                                    @foreach(var todo in userTodos)
+                                    {
+
+                                        <tr>
+
+
+                                            <td>
+                                                @todo.Title
+                                            </td>
+
+
+
+
+                                            <td>
+
+
+                                                @if(todo.IsCompleted)
+                                                {
+
+                                                    <span class="app-badge app-badge-muted">
+
+                                                        Tamamlandı
+
+                                                    </span>
+
+                                                }
+                                                else
+                                                {
+
+                                                    <span class="app-badge">
+
+                                                        Bekliyor
+
+                                                    </span>
+
+                                                }
+
+
+                                            </td>
+
+
+
+
+                                            <td>
+
+                                                @todo.CreatedAt.ToString("dd.MM.yyyy")
+
+                                            </td>
+
+
+
+                                        </tr>
+
+                                    }
+
+
+                                </tbody>
+
+
+                            </table>
+
+
+                        </div>
+
+
+                    }
+                    else
+                    {
+
+                        <div class="app-empty-state">
+
+
+                            <p class="text-muted mb-3">
+
+                                Bu kullanıcıya henüz görev atanmamış.
+
+                            </p>
+
+
+
+                            <a asp-action="AssignTask"
+                               asp-route-userId="@Model.Id"
+                               class="btn btn-app-primary btn-sm">
+
+                                Görev Ata
+
+                            </a>
+
+
+                        </div>
+
+                    }
+
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}
+
+
+
+
+

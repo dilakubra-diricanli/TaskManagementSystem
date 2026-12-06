@@ -1,0 +1,428 @@
+@model List<TodoApp.Models.Todo>
+
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<div>
+
+    <div class="app-page-header">
+        <div>
+            <h1 class="app-page-title">
+                Admin Paneli
+            </h1>
+
+            <p class="app-page-subtitle">
+                Kullanıcıları yönetin ve görev atayın
+            </p>
+        </div>
+
+
+        <a asp-action="AssignTask" 
+           class="btn btn-app-primary">
+            + Kullanıcıya Görev Ata
+        </a>
+
+    </div>
+
+
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert app-alert-success alert-dismissible fade show mb-4" 
+             role="alert">
+
+            @TempData["SuccessMessage"]
+
+            <button type="button" 
+                    class="btn-close" 
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+
+    <div class="row g-3 mb-4">
+
+
+        <div class="col-md-3">
+
+            <div class="card app-stat-card">
+
+                <div class="card-body">
+
+                    <h5>
+                        Toplam Kullanıcı
+                    </h5>
+
+                    <h2>
+                        @ViewBag.TotalUsers
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-3">
+
+            <div class="card app-stat-card">
+
+                <div class="card-body">
+
+                    <h5>
+                        Toplam Görev
+                    </h5>
+
+                    <h2>
+                        @ViewBag.TotalTodos
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+        <div class="col-md-3">
+
+            <div class="card app-stat-card">
+
+                <div class="card-body">
+
+                    <h5>
+                        Tamamlanan
+                    </h5>
+
+                    <h2>
+                        @ViewBag.CompletedTodos
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+        <div class="col-md-3">
+
+            <div class="card app-stat-card">
+
+                <div class="card-body">
+
+                    <h5>
+                        Bekleyen
+                    </h5>
+
+                    <h2>
+                        @ViewBag.PendingTodos
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+
+
+    <div class="app-card mb-4">
+
+
+        <div class="app-card-header">
+            Kullanıcılar
+        </div>
+
+
+        <div class="card-body p-0">
+
+
+            <div class="table-responsive">
+
+
+                <table class="table app-table mb-0">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Kullanıcı Adı
+                            </th>
+
+
+                            <th>
+                                Rol
+                            </th>
+
+
+                            <th>
+                                Departman
+                            </th>
+
+
+                            <th>
+                                İşlem
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        @foreach (var user in ViewBag.Users)
+                        {
+
+
+                            <tr>
+
+
+                                <td>
+                                    @user.Username
+                                </td>
+
+
+
+                                <td>
+
+                                    <span class="app-badge">
+
+                                        @user.Role
+
+                                    </span>
+
+                                </td>
+
+
+
+
+                                <td>
+
+                                    @(user.Department?.Name ?? "-")
+
+                                </td>
+
+
+
+
+                                <td>
+
+
+                                    <a asp-action="EditUser"
+                                       asp-route-id="@user.Id"
+                                       class="btn btn-app-outline btn-sm">
+
+                                        Düzenle
+
+                                    </a>
+
+
+
+                                    <a asp-action="AssignTask"
+                                       asp-route-userId="@user.Id"
+                                       class="btn btn-app-primary btn-sm">
+
+                                        Görev Ata
+
+                                    </a>
+
+
+                                </td>
+
+
+                            </tr>
+
+
+                        }
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <div class="app-card">
+
+
+        <div class="app-card-header">
+
+            Son Eklenen Görevler
+
+        </div>
+
+
+
+
+        <div class="card-body p-0">
+
+
+            <div class="table-responsive">
+
+
+                <table class="table app-table mb-0">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Görev
+                            </th>
+
+
+                            <th>
+                                Kullanıcı
+                            </th>
+
+
+                            <th>
+                                Departman
+                            </th>
+
+
+                            <th>
+                                Durum
+                            </th>
+
+
+                            <th>
+                                Tarih
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+
+                    <tbody>
+
+
+                        @foreach (var item in Model)
+                        {
+
+
+                            <tr>
+
+
+                                <td>
+                                    @item.Title
+                                </td>
+
+
+
+                                <td>
+                                    @item.User?.Username
+                                </td>
+
+
+
+
+                                <td>
+                                    @(item.User?.Department?.Name ?? "-")
+                                </td>
+
+
+
+
+                                <td>
+
+
+                                    @if(item.IsCompleted)
+                                    {
+
+                                        <span class="app-badge app-badge-muted">
+
+                                            Tamamlandı
+
+                                        </span>
+
+                                    }
+
+                                    else
+                                    {
+
+                                        <span class="app-badge">
+
+                                            Bekliyor
+
+                                        </span>
+
+                                    }
+
+
+                                </td>
+
+
+
+
+                                <td>
+
+                                    @item.CreatedAt.ToString(
+                                        "dd.MM.yyyy HH:mm"
+                                    )
+
+                                </td>
+
+
+
+                            </tr>
+
+
+                        }
+
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>

@@ -1,0 +1,25 @@
+# Derleme çıktıları
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+*.pdb
+
+# IDE dosyaları
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Gizli bilgiler ve yerel ayarlar
+.env
+appsettings.Local.json
+*.db
+*.mdf
+*.ldf
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db

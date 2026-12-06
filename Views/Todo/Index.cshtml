@@ -1,0 +1,88 @@
+@model IEnumerable<TodoApp.Models.Todo>
+
+@{
+    ViewData["Title"] = "Görev Yönetimi";
+    string userRole = ViewBag.UserRole as string ?? "User";
+}
+
+<div>
+    <div class="app-page-header">
+        <div>
+            <h1 class="app-page-title">Görev Listesi</h1>
+            <p class="app-page-subtitle">Görevlerinizi görüntüleyin ve yönetin</p>
+            <span class="app-badge app-badge-muted mt-2 d-inline-block">Yetki: @userRole</span>
+        </div>
+
+        <a asp-action="Create" class="btn btn-app-primary">+ Yeni Görev Ekle</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="app-card">
+            <div class="app-empty-state app-alert-info">
+                <p class="mb-3">Görüntülenecek görev bulunamadı.</p>
+                <a asp-action="Create" class="btn btn-app-primary btn-sm">Görev Ekle</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="app-card">
+            <div class="table-responsive">
+                <table class="table app-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Görev</th>
+                            @if (userRole == "SuperAdmin" || userRole == "Admin")
+                            {
+                                <th>Kullanıcı</th>
+                                <th>Birim</th>
+                            }
+                            <th>Oluşturulma</th>
+                            <th class="text-end">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="@(item.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                                        @item.Title
+                                    </span>
+                                    @if (item.IsCompleted)
+                                    {
+                                        <span class="app-badge app-badge-muted ms-2">Tamamlandı</span>
+                                    }
+                                </td>
+
+                                @if (userRole == "SuperAdmin" || userRole == "Admin")
+                                {
+                                    <td>@(item.User?.Username ?? "Bilinmiyor")</td>
+                                    <td>@(item.User?.Department?.Name ?? "-")</td>
+                                }
+
+                                <td>
+                                    <small class="text-muted">@item.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+                                </td>
+
+                                <td class="text-end">
+                                    <form asp-action="ToggleComplete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        @if (item.IsCompleted)
+                                        {
+                                            <button type="submit" class="btn btn-app-outline btn-sm">Geri Al</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-app-primary btn-sm">Tamamla</button>
+                                        }
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

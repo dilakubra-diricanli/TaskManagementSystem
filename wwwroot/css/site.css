@@ -1,0 +1,345 @@
+:root {
+  --app-blue: #2563eb;
+  --app-blue-hover: #1d4ed8;
+  --app-blue-light: #eff6ff;
+  --app-text: #1f2937;
+  --app-text-muted: #6b7280;
+  --app-border: #e5e7eb;
+  --app-bg: #ffffff;
+  --app-radius: 8px;
+}
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--app-text);
+  background: var(--app-bg);
+  margin-bottom: 64px;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--app-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--app-blue-hover);
+}
+
+
+.app-navbar {
+  background: #fff !important;
+  border-bottom: 1px solid var(--app-border);
+  padding: 0.75rem 0;
+}
+
+.app-navbar .navbar-brand {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.app-navbar .navbar-brand:hover {
+  opacity: 0.85;
+}
+
+.app-brand-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.app-navbar .nav-link {
+  color: var(--app-text) !important;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem !important;
+}
+
+.app-navbar .nav-link:hover {
+  color: var(--app-blue) !important;
+}
+
+.app-user-badge {
+  color: var(--app-text-muted) !important;
+  font-weight: 500;
+}
+
+/* Footer */
+.app-footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  color: var(--app-text-muted);
+  border-top: 1px solid var(--app-border);
+  padding: 1rem 0;
+  font-size: 0.875rem;
+}
+
+/* Layout */
+.app-main {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.app-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--app-text);
+  margin: 0;
+}
+
+.app-page-subtitle {
+  color: var(--app-text-muted);
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* Cards */
+.app-card {
+  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  overflow: hidden;
+}
+
+.app-card-header {
+  background: #fff;
+  color: var(--app-text);
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.app-card-body {
+  padding: 1.25rem;
+}
+
+/* Stat cards */
+.app-stat-card {
+  background: #fff;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+}
+
+.app-stat-card .card-body {
+  padding: 1.25rem;
+}
+
+.app-stat-card h5 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--app-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.app-stat-card h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--app-text);
+  margin: 0;
+}
+
+/* Buttons — yalnızca mavi */
+.btn-app-primary {
+  background: var(--app-blue);
+  border: 1px solid var(--app-blue);
+  color: #fff;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--app-radius);
+  transition: background 0.15s;
+}
+
+.btn-app-primary:hover,
+.btn-app-primary:focus {
+  background: var(--app-blue-hover);
+  border-color: var(--app-blue-hover);
+  color: #fff;
+}
+
+.btn-app-outline {
+  background: #fff;
+  border: 1px solid var(--app-blue);
+  color: var(--app-blue);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--app-radius);
+  transition: background 0.15s;
+}
+
+.btn-app-outline:hover,
+.btn-app-outline:focus {
+  background: var(--app-blue-light);
+  color: var(--app-blue-hover);
+  border-color: var(--app-blue-hover);
+}
+
+/* Badges */
+.app-badge {
+  font-weight: 500;
+  padding: 0.25em 0.6em;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  background: var(--app-blue-light);
+  color: var(--app-blue);
+}
+
+.app-badge-muted {
+  background: #f3f4f6;
+  color: var(--app-text-muted);
+}
+
+/* Tables */
+.app-table {
+  margin-bottom: 0;
+}
+
+.app-table thead {
+  background: #f9fafb;
+  color: var(--app-text);
+}
+
+.app-table thead th {
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--app-border);
+  padding: 0.75rem 1rem;
+}
+
+.app-table tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  border-color: var(--app-border);
+}
+
+.app-table tbody tr:hover {
+  background: #fafafa;
+}
+
+/* Forms */
+.app-form .form-label {
+  font-weight: 500;
+  color: var(--app-text);
+  font-size: 0.9rem;
+}
+
+.app-form .form-control,
+.app-form .form-select {
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  padding: 0.5rem 0.75rem;
+}
+
+.app-form .form-control:focus,
+.app-form .form-select:focus {
+  border-color: var(--app-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Auth */
+.app-auth-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.app-auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.app-auth-card .app-card-header {
+  text-align: center;
+}
+
+.app-auth-card .app-card-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Alerts */
+.app-alert-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--app-radius);
+  color: #166534;
+}
+
+.app-alert-info {
+  background: #f9fafb;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  color: var(--app-text-muted);
+}
+
+.app-empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* Home */
+.app-home {
+  text-align: center;
+  padding: 3rem 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.app-home h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.app-home p {
+  color: var(--app-text-muted);
+  margin-bottom: 2rem;
+}
+
+.app-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* Focus */
+.btn:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary {
+  background: var(--app-blue);
+  border-color: var(--app-blue);
+}
+
+.btn-primary:hover {
+  background: var(--app-blue-hover);
+  border-color: var(--app-blue-hover);
+}
